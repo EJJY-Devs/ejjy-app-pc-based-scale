@@ -16,7 +16,7 @@ import {
 	useProductCategories,
 	useSiteSettings,
 } from 'ejjy-global';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useCurrentTransactionStore, useWeightStore } from 'stores';
 import { formatWeight } from 'utils/function';
 
@@ -97,6 +97,9 @@ export const WeightProductSelection = ({
 				({ product }) =>
 					product?.product_category === category && product?.scale_code,
 			)
+			.sort(
+				(a, b) => Number(a.product.scale_code) - Number(b.product.scale_code),
+			)
 			.map((branchProduct) => {
 				const {
 					product,
@@ -130,6 +133,27 @@ export const WeightProductSelection = ({
 				};
 			});
 
+	// The product tables don't depend on the weight, so keep them out of the
+	// re-render that happens every time the weight changes.
+	const productTabs = useMemo(
+		() => (
+			<Tabs className="flex-1" type="card">
+				{dataSource.map((data) => (
+					<Tabs.TabPane key={data.id} tab={data.title}>
+						<Table
+							columns={columns}
+							dataSource={data.dataSource}
+							pagination={false}
+							rowKey="id"
+							scroll={{ y: 285 }}
+						/>
+					</Tabs.TabPane>
+				))}
+			</Tabs>
+		),
+		[dataSource],
+	);
+
 	return (
 		<Spin
 			spinning={isFetchingProductCategories}
@@ -152,19 +176,7 @@ export const WeightProductSelection = ({
 					</p>
 				)}
 
-				<Tabs className="flex-1" type="card">
-					{dataSource.map((data) => (
-						<Tabs.TabPane key={data.id} tab={data.title}>
-							<Table
-								columns={columns}
-								dataSource={data.dataSource}
-								pagination={false}
-								rowKey="id"
-								scroll={{ y: 285 }}
-							/>
-						</Tabs.TabPane>
-					))}
-				</Tabs>
+				{productTabs}
 
 				<Divider />
 

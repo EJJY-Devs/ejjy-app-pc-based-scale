@@ -1,8 +1,7 @@
 import { AxiosResponse } from 'axios';
-import dayjs from 'dayjs';
 import { wrapServiceWithCatch } from 'ejjy-global';
 import { AxiosErrorResponse } from 'ejjy-global/dist/services/interfaces';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import { UseMutationOptions, useMutation, useQuery } from 'react-query';
 import { useHistory } from 'react-router-dom';
 import { ScaleService } from 'services';
@@ -14,67 +13,64 @@ import {
 import { useWeightStore } from 'stores';
 import { CamelCasedProperties } from 'type-fest';
 
-const REFETCH_INTERVAL_SHORT_MS = 5;
-const REFETCH_INTERVAL_LONG_MS = 1000;
+// The scale only produces a handful of new readings per second, so polling
+// faster than this just floods the local server and the exe for nothing.
+const REFETCH_INTERVAL_ACTIVE_MS = 100;
+const REFETCH_INTERVAL_IDLE_MS = 1000;
 
-const THRESHOLD_LENGTH_MS = 5000;
-const THRESHOLD_LENGTH = 1000;
-
-const INACTIVE_MINUTES = 10;
+// Poll slower once the scale has read 0 for a while...
+const IDLE_AFTER_MS = 10 * 1000;
+// ...and show the inactive screen if it stays at 0.
+const INACTIVE_AFTER_MS = 10 * 60 * 1000;
 
 export const useWeight = () => {
 	const history = useHistory();
-	const { weight, setWeight } = useWeightStore();
+	const setWeight = useWeightStore((state) => state.setWeight);
 
-	const counter = useRef(0);
-	const refetchInterval = useRef(REFETCH_INTERVAL_SHORT_MS);
-	const dateInactive = useRef<dayjs.Dayjs | null>(null);
-
-	console.log('Weight', weight);
+	const refetchInterval = useRef(REFETCH_INTERVAL_ACTIVE_MS);
+	const zeroSince = useRef<number | null>(null);
 
 	return useQuery<number>(
 		'useWeight',
-		async () => {
-			const response = await wrapServiceWithCatch(
-				ScaleService.retrieveWeight(),
-			);
-
-			if (weight === 0) {
-				counter.current += 1;
-
-				if (counter.current > THRESHOLD_LENGTH) {
-					refetchInterval.current = REFETCH_INTERVAL_LONG_MS;
-
-					if (dateInactive.current === null) {
-						dateInactive.current = dayjs();
-					} else if (
-						dayjs().diff(dateInactive.current, 'minute') >= INACTIVE_MINUTES
-					) {
-						history.push({
-							pathname: 'inactive',
-							state: true,
-						});
-					}
-				}
-			} else {
-				// Reset the counter and inactivity tracking when data is not 0
-				counter.current = 0;
-				refetchInterval.current = REFETCH_INTERVAL_SHORT_MS;
-				dateInactive.current = null;
-			}
-
-			console.log('Counter:', counter.current);
-
-			return response;
-		},
+		() => wrapServiceWithCatch(ScaleService.retrieveWeight()),
 		{
 			refetchInterval: () => refetchInterval.current,
 			refetchIntervalInBackground: true,
+			// A failed read just keeps the last weight; the next poll tries again
+			retry: false,
 			notifyOnChangeProps: [],
 			onSuccess: (newWeight) => {
 				setWeight(newWeight);
+
+				if (newWeight !== 0) {
+					zeroSince.current = null;
+					refetchInterval.current = REFETCH_INTERVAL_ACTIVE_MS;
+					return;
+				}
+
+				const now = Date.now();
+				if (zeroSince.current === null) {
+					zeroSince.current = now;
+				}
+
+				const zeroForMs = now - zeroSince.current;
+				if (zeroForMs >= IDLE_AFTER_MS) {
+					refetchInterval.current = REFETCH_INTERVAL_IDLE_MS;
+				}
+				if (zeroForMs >= INACTIVE_AFTER_MS) {
+					history.push({
+						pathname: 'inactive',
+						state: true,
+					});
+				}
 			},
 		},
+	);
+};
+
+export const useConnect = () => {
+	return useMutation<AxiosResponse<boolean>, AxiosErrorResponse, string>(
+		(comPort) => ScaleService.connect(comPort),
 	);
 };
 

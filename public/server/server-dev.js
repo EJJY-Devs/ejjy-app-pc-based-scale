@@ -18,6 +18,15 @@ module.exports = function (scaleAndPrinterPath) {
 	let counter = 0;
 
 	// Endpoints
+	app.post('/connect', (req, res, next) => {
+		const { comPort } = req.body;
+		console.log(`Mock: setPort ${comPort || 'COM5'} command sent`);
+		res.json({
+			success: true,
+			message: `Mock setPort ${comPort || 'COM5'} command sent`,
+		});
+	});
+
 	app.get('/weight', (req, res, next) => {
 		counter += 1;
 		let weight = _.round(0.2255, 3);

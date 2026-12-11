@@ -8,6 +8,7 @@ import {
 	APP_BRIGHTNESS_KEY,
 	APP_COMPANY_NAME_KEY,
 	APP_PRICE_CODE_FEATURE_KEY,
+	APP_SCALE_COM_PORT_KEY,
 } from 'global';
 import _ from 'lodash';
 import React from 'react';
@@ -20,6 +21,7 @@ import {
 	getBranchServerUrl,
 	getCompanyName,
 	getPriceCodeFeature,
+	getScaleCOMPort,
 } from 'utils/function';
 import { AppSettingsForm, FormData } from './AppSettingsForm';
 
@@ -43,6 +45,7 @@ export const AppSettingsModal = ({ onClose }: Props) => {
 			APP_PRICE_CODE_FEATURE_KEY,
 			_.toString(formData.priceCodeFeature),
 		);
+		localStorage.setItem(APP_SCALE_COM_PORT_KEY, formData.scaleCOMPort);
 
 		message.success('App settings were updated successfully');
 		handleClose();
@@ -78,6 +81,7 @@ export const AppSettingsModal = ({ onClose }: Props) => {
 				brightness={getAppBrightness()}
 				companyName={getCompanyName()}
 				priceCodeFeature={getPriceCodeFeature()}
+				scaleCOMPort={getScaleCOMPort()}
 				onClose={handleClose}
 				onSubmit={handleSubmit}
 			/>

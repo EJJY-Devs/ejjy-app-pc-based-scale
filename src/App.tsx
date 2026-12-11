@@ -8,14 +8,17 @@ import { Route, Switch } from 'react-router-dom';
 import Inactive from 'screens/Inactive';
 import NetworkError from 'screens/NetworkError';
 import { useInterval } from 'use-interval';
-import { getBranchMachine, getBranchServerUrl } from 'utils/function';
+import {
+	getBranchMachine,
+	getBranchServerUrl,
+	getScaleCOMPort,
+} from 'utils/function';
 import npmPackage from '../package.json';
 import { AppIcons } from './components';
 import { APP_TITLE } from './global/constants';
+import { useConnect } from './hooks/useScale';
 import './index.css';
 import Main from './screens/Main';
-import { request } from 'http';
-
 const App = () => {
 	// VARIABLES
 	const branchMachine = getBranchMachine(true);
@@ -33,18 +36,33 @@ const App = () => {
 	// useInitializeData(); // TODO: Disable temporarily
 
 	const { mutateAsync: pingBranchMachine } = useBranchMachinePing();
+	const connectMutation = useConnect();
+
 	useInterval(
 		async () => {
 			await pingBranchMachine({
-				onlineBranchMachineId: branchMachine.id,
+				onlineBranchMachineId: branchMachine?.id,
 				onlineApiUrlOverride: branchServerUrl as string,
 			});
 		},
-		branchMachine && branchServerUrl !== undefined ? 5000 : null,
+		branchMachine?.id && branchServerUrl !== undefined ? 5000 : null,
 	);
 
 	useEffect(() => {
 		document.title = `${APP_TITLE} (v${npmPackage.version})`;
+	}, []);
+
+	// Auto-connect to scale on app start
+	useEffect(() => {
+		const comPort = getScaleCOMPort();
+		connectMutation.mutate(comPort, {
+			onSuccess: () => {
+				console.log(`Successfully connected to scale (${comPort})`);
+			},
+			onError: (error) => {
+				console.error(`Failed to connect to scale (${comPort}):`, error);
+			},
+		});
 	}, []);
 
 	return (

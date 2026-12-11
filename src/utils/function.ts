@@ -7,6 +7,7 @@ import {
 	APP_BRIGHTNESS_KEY,
 	APP_COMPANY_NAME_KEY,
 	APP_PRICE_CODE_FEATURE_KEY,
+	APP_SCALE_COM_PORT_KEY,
 } from 'global';
 import _ from 'lodash';
 
@@ -15,14 +16,25 @@ import _ from 'lodash';
 export const getBranchName = () =>
 	localStorage.getItem(APP_BRANCH_NAME_KEY) || 'Test Branch';
 
-export const getBranchId = () => localStorage.getItem(APP_BRANCH_ID_KEY);
+export const getBranchId = () => localStorage.getItem(APP_BRANCH_ID_KEY) || '0';
 
 export const getBranchMachineId = () =>
-	localStorage.getItem(APP_BRANCH_MACHINE_ID_KEY);
+	localStorage.getItem(APP_BRANCH_MACHINE_ID_KEY) || '0';
 
 export const getBranchMachine = (isParsed = false) => {
 	const branchMachine = localStorage.getItem(APP_BRANCH_MACHINE_KEY);
-	return isParsed ? JSON.parse(branchMachine || '') : branchMachine;
+	if (isParsed) {
+		if (!branchMachine) {
+			return null; // or return a default object structure if needed
+		}
+		try {
+			return JSON.parse(branchMachine);
+		} catch (error) {
+			console.error('Error parsing branch machine data:', error);
+			return null;
+		}
+	}
+	return branchMachine;
 };
 
 export const getBranchServerUrl = () => {
@@ -36,6 +48,9 @@ export const getCompanyName = () =>
 
 export const getPriceCodeFeature = () =>
 	Number(localStorage.getItem(APP_PRICE_CODE_FEATURE_KEY));
+
+export const getScaleCOMPort = () =>
+	localStorage.getItem(APP_SCALE_COM_PORT_KEY) || 'COM5';
 
 // Formats
 export const formatZeroToO = (value: number | string) =>

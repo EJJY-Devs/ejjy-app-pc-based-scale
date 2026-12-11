@@ -31,6 +31,9 @@ const service = {
 		return response.data;
 	},
 
+	connect: async (comPort: string) =>
+		axios.post<boolean>('/connect', { comPort }, { baseURL: EXPRESS_API_URL }),
+
 	tare: async () =>
 		axios.post<boolean>('/tare', {}, { baseURL: EXPRESS_API_URL }),
 
