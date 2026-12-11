@@ -1,33 +1,132 @@
-@import '~antd/dist/antd.css';
-@import './assets/styles/main';
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap');
+@use 'assets/styles' as *;
+@import '~antd/dist/antd.variable.min.css';
+
+@font-face {
+	font-family: 'Roboto';
+	font-weight: 300;
+	src:
+		local('Roboto'),
+		url(assets/fonts/Roboto-Light.ttf) format('truetype');
+}
+
+@font-face {
+	font-family: 'Roboto';
+	font-weight: 400;
+	src:
+		local('Roboto'),
+		url(assets/fonts/Roboto-Regular.ttf) format('truetype');
+}
+
+@font-face {
+	font-family: 'Roboto';
+	font-weight: 500;
+	src:
+		local('Roboto'),
+		url(assets/fonts/Roboto-Medium.ttf) format('truetype');
+}
+
+@font-face {
+	font-family: 'Roboto';
+	font-weight: 600;
+	src:
+		local('Roboto'),
+		url(assets/fonts/Roboto-Medium.ttf) format('truetype');
+}
+
+@font-face {
+	font-family: 'Roboto';
+	font-weight: 700;
+	src:
+		local('Roboto'),
+		url(assets/fonts/Roboto-Bold.ttf) format('truetype');
+}
+
+@font-face {
+	font-family: 'Roboto';
+	font-weight: 900;
+	src:
+		local('Roboto'),
+		url(assets/fonts/Roboto-Black.ttf) format('truetype');
+}
+
+@font-face {
+	font-family: 'Roboto';
+	font-weight: 300;
+	font-style: italic;
+	src:
+		local('Roboto'),
+		url(assets/fonts/Roboto-LightItalic.ttf) format('truetype');
+}
+
+@font-face {
+	font-family: 'Roboto';
+	font-weight: 400;
+	font-style: italic;
+	src:
+		local('Roboto'),
+		url(assets/fonts/Roboto-Italic.ttf) format('truetype');
+}
+
+@font-face {
+	font-family: 'Roboto';
+	font-weight: 500;
+	font-style: italic;
+	src:
+		local('Roboto'),
+		url(assets/fonts/Roboto-MediumItalic.ttf) format('truetype');
+}
+
+@font-face {
+	font-family: 'Roboto';
+	font-weight: 600;
+	font-style: italic;
+	src:
+		local('Roboto'),
+		url(assets/fonts/Roboto-MediumItalic.ttf) format('truetype');
+}
+
+@font-face {
+	font-family: 'Roboto';
+	font-weight: 700;
+	font-style: italic;
+	src:
+		local('Roboto'),
+		url(assets/fonts/Roboto-BoldItalic.ttf) format('truetype');
+}
+
+@font-face {
+	font-family: 'Roboto';
+	font-weight: 900;
+	font-style: italic;
+	src:
+		local('Roboto'),
+		url(assets/fonts/Roboto-BlackItalic.ttf) format('truetype');
+}
+
+/********************
+*    HTML, BODY
+*********************/
 
 html,
 body {
 	overflow-x: hidden;
+	font-size: 13px;
 }
 
 body {
-	background-color: #fff;
-	font-family: $font-primary;
+	background-color: white;
+	font-family: 'Roboto';
 	color: $color-dark;
-
-	@include flex(center, center);
 }
 
 #root {
-	width: 1366px;
-	height: 768px;
+	width: 100%;
+	height: 100%;
 }
 
-.ml-10 {
-	margin-left: 10px;
-}
-
-.mr-10 {
-	margin-right: 10px;
-}
-
+/********************
+*      MODAL
+*********************/
 .ant-modal-root {
 	.ant-modal {
 		margin-top: 25px;
@@ -35,7 +134,8 @@ body {
 
 	.ant-modal-header {
 		.ant-modal-title {
-			@include font(25px, bold);
+			font-size: 1.5rem;
+			font-weight: bold;
 		}
 	}
 
@@ -71,15 +171,58 @@ body {
 	}
 }
 
-.quantity-container {
-	@include flex();
-
-	& > *:first-child {
-		margin-right: 8px;
+.EJJYModal {
+	.ant-modal-confirm-title {
+		font-weight: bold;
+		font-size: 20px !important;
 	}
 
-	select {
-		width: 80px;
-		font-size: 12px;
+	.ant-modal-confirm-content {
+		font-size: 16px !important;
+	}
+
+	.ant-modal-confirm-btns {
+		width: 100%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+
+		.ant-btn {
+			flex: 1;
+			height: 60px !important;
+			font-size: 25px !important;
+		}
+	}
+}
+
+/********************
+*      SPINNER
+*********************/
+.ant-spin-container {
+	width: inherit;
+	height: inherit;
+}
+
+.ant-spin-nested-loading {
+	height: 100%;
+}
+
+/********************
+*      MESSAGE
+*********************/
+.ant-message {
+	.ant-message-custom-content {
+		span {
+			font-size: 20px;
+		}
+	}
+}
+
+/********************
+*     TOOLTIP
+*********************/
+.ButtonTooltip {
+	.ant-tooltip-inner {
+		text-align: center;
 	}
 }

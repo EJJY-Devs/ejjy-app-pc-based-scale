@@ -1,20 +1,17 @@
-import { ConnectedRouter } from 'connected-react-router';
 import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 import React from 'react';
 import ReactDOM from 'react-dom';
-import { Provider } from 'react-redux';
-import { persistStore } from 'redux-persist';
-import { PersistGate } from 'redux-persist/integration/react';
+import { QueryClient, QueryClientProvider } from 'react-query';
+import { Router } from 'react-router-dom';
 import App from './App';
 import configureAxios from './configureAxios';
-import configurePrinter from './configurePrinter';
-import configureStore from './configureStore';
 import './index.scss';
 import * as serviceWorker from './serviceWorker';
 import history from './utils/history';
+import { ConfigProvider } from 'antd';
 
 // Configure timezone
 dayjs.extend(customParseFormat);
@@ -23,19 +20,26 @@ dayjs.extend(timezone);
 dayjs.tz.setDefault('Asia/Manila');
 
 // Start Interceptor
-const store = configureStore({}, history);
-configureAxios(store);
-configurePrinter();
+configureAxios();
+
+const queryClient = new QueryClient();
+
+ConfigProvider.config({
+	theme: {
+		primaryColor: '#20bf6b',
+		errorColor: '#fc5c65',
+	},
+});
 
 ReactDOM.render(
 	<React.StrictMode>
-		<Provider store={store}>
-			<PersistGate loading={null} persistor={persistStore(store)}>
-				<ConnectedRouter history={history}>
+		<QueryClientProvider client={queryClient}>
+			<ConfigProvider>
+				<Router history={history}>
 					<App />
-				</ConnectedRouter>
-			</PersistGate>
-		</Provider>
+				</Router>
+			</ConfigProvider>
+		</QueryClientProvider>
 	</React.StrictMode>,
 	document.getElementById('root'),
 );
