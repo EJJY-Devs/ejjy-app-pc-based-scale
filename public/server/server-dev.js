@@ -19,7 +19,7 @@ module.exports = function (scaleAndPrinterPath) {
 
 	// Endpoints
 	app.post('/connect', (req, res, next) => {
-		const { comPort } = req.body;
+		const { comPort } = req.body ?? {};
 		console.log(`Mock: setPort ${comPort || 'COM5'} command sent`);
 		res.json({
 			success: true,

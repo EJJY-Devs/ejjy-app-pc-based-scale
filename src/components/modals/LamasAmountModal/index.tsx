@@ -44,7 +44,7 @@ export const LamasAmountModal = ({ visible, onClose }: Props) => {
 
 			// Prevent adding digits after two decimal points
 			if (value.includes(NUMPAD_DOT)) {
-				const [integerPart, decimalPart] = value.split(NUMPAD_DOT);
+				const [, decimalPart] = value.split(NUMPAD_DOT);
 				if (decimalPart.length >= DECIMAL_NUMBER_LIMIT) return value;
 			}
 
@@ -82,9 +82,9 @@ export const LamasAmountModal = ({ visible, onClose }: Props) => {
 		<Modal
 			footer={null}
 			title="Input Amount"
+			visible={visible}
 			centered
 			closable
-			visible={visible}
 			onCancel={onClose}
 		>
 			<div className="grid w-full grid-cols-3 grid-rows-4 gap-3">

@@ -1,6 +1,6 @@
 import { User } from 'ejjy-global';
-import create from 'zustand';
-import { persist } from 'zustand/middleware';
+import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
 
 interface Store {
 	user: User | null;
@@ -17,7 +17,7 @@ export const useUserStore = create(
 		}),
 		{
 			name: 'user',
-			getStorage: () => localStorage,
+			storage: createJSONStorage(() => localStorage),
 		},
 	),
 );

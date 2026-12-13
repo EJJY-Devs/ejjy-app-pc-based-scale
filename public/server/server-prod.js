@@ -187,7 +187,7 @@ module.exports = function (scaleAndPrinterPath) {
 
 	// Endpoints
 	app.post('/connect', (req, res) => {
-		const portToUse = req.body.comPort || 'COM5'; // Default to COM5 if not specified
+		const portToUse = req.body?.comPort || 'COM5'; // Default to COM5 if not specified
 
 		console.log(`Attempting to connect to ${portToUse}`);
 
@@ -218,7 +218,7 @@ module.exports = function (scaleAndPrinterPath) {
 
 	app.post('/print-product', (req, res) => {
 		const { name, weight, price, totalPrice, code, branchName, companyName } =
-			req.body;
+			req.body ?? {};
 		runCommand(
 			res,
 			`print ${name} ${weight} ${price} ${totalPrice} ${code} ${branchName} ${companyName}`,
@@ -227,7 +227,7 @@ module.exports = function (scaleAndPrinterPath) {
 	});
 
 	app.post('/print-transaction', (req, res) => {
-		const { transactionId, totalPrice, branchName, companyName } = req.body;
+		const { transactionId, totalPrice, branchName, companyName } = req.body ?? {};
 		runCommand(
 			res,
 			`print ${transactionId} ${totalPrice} ${branchName} ${companyName}`,
@@ -236,7 +236,7 @@ module.exports = function (scaleAndPrinterPath) {
 	});
 
 	app.post('/print-total', (req, res) => {
-		const { totalPrice, branchName, companyName } = req.body;
+		const { totalPrice, branchName, companyName } = req.body ?? {};
 		runCommand(
 			res,
 			`printTotalOnly ${totalPrice} ${branchName} ${companyName}`,

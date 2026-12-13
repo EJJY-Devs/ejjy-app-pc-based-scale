@@ -4,6 +4,7 @@ import { convertIntoArray, RequestErrors, useAuthLogin } from 'ejjy-global';
 import React, { useEffect } from 'react';
 import { useHistory } from 'react-router-dom';
 import { useUserStore } from 'stores';
+import imgLogo from 'assets/images/logo.png';
 
 const Login = () => {
 	const history = useHistory();
@@ -32,11 +33,7 @@ const Login = () => {
 	return (
 		<section className="flex h-full items-center justify-center bg-background">
 			<div className="mx-10 my-12 mb-7 flex w-[400px] flex-col items-center justify-center overflow-hidden rounded-2xl bg-background shadow-lg">
-				<img
-					alt="logo"
-					className="mb-10 w-[200px]"
-					src={require('assets/images/logo.png')}
-				/>
+				<img alt="logo" className="mb-10 w-[200px]" src={imgLogo} />
 
 				<RequestErrors
 					className="w-full"

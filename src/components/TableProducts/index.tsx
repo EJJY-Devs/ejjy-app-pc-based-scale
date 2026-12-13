@@ -3,6 +3,7 @@ import { cn } from 'utils';
 import React, { ReactNode } from 'react';
 import { NO_INDEX_SELECTED, ROW_HEIGHT } from '../../global/constants';
 import { useSiteSettings } from 'ejjy-global';
+import imgLogo from '../../assets/images/logo.png';
 
 type Column = {
 	name: string | ReactNode;
@@ -43,7 +44,7 @@ export const TableProducts = ({
 					<img
 						alt="logo"
 						className="z-1 absolute w-1/2 opacity-20"
-						src={require('../../assets/images/logo.png')}
+						src={imgLogo}
 					/>
 				)}
 

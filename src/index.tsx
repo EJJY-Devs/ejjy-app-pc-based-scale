@@ -3,13 +3,12 @@ import customParseFormat from 'dayjs/plugin/customParseFormat';
 import timezone from 'dayjs/plugin/timezone';
 import utc from 'dayjs/plugin/utc';
 import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from 'react-query';
 import { Router } from 'react-router-dom';
 import App from './App';
 import configureAxios from './configureAxios';
 import './index.scss';
-import * as serviceWorker from './serviceWorker';
 import history from './utils/history';
 import { ConfigProvider } from 'antd';
 
@@ -31,7 +30,7 @@ ConfigProvider.config({
 	},
 });
 
-ReactDOM.render(
+createRoot(document.getElementById('root') as HTMLElement).render(
 	<React.StrictMode>
 		<QueryClientProvider client={queryClient}>
 			<ConfigProvider>
@@ -41,10 +40,4 @@ ReactDOM.render(
 			</ConfigProvider>
 		</QueryClientProvider>
 	</React.StrictMode>,
-	document.getElementById('root'),
 );
-
-// If you want your app to work offline and load faster, you can change
-// unregister() to register() below. Note this comes with some pitfalls.
-// Learn more about service workers: https://bit.ly/CRA-PWA
-serviceWorker.unregister();

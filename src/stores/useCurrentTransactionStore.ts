@@ -1,7 +1,7 @@
 import { BranchProduct } from 'ejjy-global';
 import { NO_INDEX_SELECTED } from 'global';
-import create from 'zustand';
-import { persist } from 'zustand/middleware';
+import { create } from 'zustand';
+import { createJSONStorage, persist } from 'zustand/middleware';
 
 export interface ScaleProduct extends BranchProduct {
 	discount: number;
@@ -103,7 +103,7 @@ export const useCurrentTransactionStore = create(
 		}),
 		{
 			name: 'current-transaction',
-			getStorage: () => localStorage,
+			storage: createJSONStorage(() => localStorage),
 		},
 	),
 );

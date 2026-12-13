@@ -38,7 +38,6 @@ export const ControlledInput = React.forwardRef<HTMLInputElement, Props>(
 	) => (
 		<input
 			ref={ref}
-			// eslint-disable-next-line jsx-a11y/no-autofocus
 			autoFocus={autoFocus}
 			className={cn(
 				'block w-full rounded border border-solid border-gray px-3 py-2 text-base text-dark',

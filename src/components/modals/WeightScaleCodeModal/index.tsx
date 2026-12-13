@@ -131,7 +131,7 @@ export const WeightScaleCodeModal = ({ onSelectProduct, onClose }: Props) => {
 
 				<ScaleButton
 					className={cn('h-20 text-[2rem]', {
-						'bg-red-500  text-white': scaleCode.length > 0,
+						'bg-red-500 text-white': scaleCode.length > 0,
 					})}
 					disabled={scaleCode.length === 0}
 					title="C"

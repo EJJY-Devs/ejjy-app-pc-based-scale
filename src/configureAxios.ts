@@ -15,7 +15,6 @@ export default function configureAxios() {
 	// of this interceptor is to verify if the access token
 	// is still valid and renew it if needed and possible
 	axios.interceptors.request.use(
-		// eslint-disable-next-line func-names
 		(config) => {
 			// if there's no verification needed, just exit immediately
 			if (NO_VERIFICATION_NEEDED === config.params) {

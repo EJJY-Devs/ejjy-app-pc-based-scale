@@ -1,7 +1,6 @@
 /* eslint-disable prefer-destructuring */
 const { app, BrowserWindow, dialog } = require('electron');
 const { autoUpdater } = require('electron-updater');
-const isDev = require('electron-is-dev');
 const log = require('electron-log');
 const path = require('path');
 
@@ -69,7 +68,7 @@ function createWindow() {
 //-------------------------------------------------------------------
 function startServer() {
 	let startScaleServer = null;
-	if (isDev) {
+	if (!app.isPackaged) {
 		startScaleServer = require('./server/server-dev');
 	} else {
 		startScaleServer = require('../build/server/server-prod');
